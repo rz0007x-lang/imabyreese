@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ima Copilot UI Style"
+  short_description: "Calm ima-style UI for chat and knowledge products"
+  brand_color: "#63B57A"
+  default_prompt: "Use $ima-copilot-ui-style to restyle this screen in the same calm ima copilot visual language."

@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ima 科研首页 Demo</title>
+    <style>
+      :root {
+        --bg: #f7f7f4;
+        --sidebar: #f2f2ee;
+        --surface: #ffffff;
+        --surface-soft: #fbfbf8;
+        --line: #e8e6de;
+        --line-strong: #dcddd6;
+        --text: #262622;
+        --muted: #6d6c66;
+        --faint: #b6b4ad;
+        --accent: #dff1e7;
+        --accent-strong: #63b57a;
+        --accent-deep: #4d9862;
+        --shadow: 0 16px 40px rgba(42, 42, 39, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(229, 243, 235, 0.55), transparent 24%),
+          radial-gradient(circle at 80% 85%, rgba(242, 240, 228, 0.7), transparent 28%),
+          var(--bg);
+      }
+
+      button,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+        background: transparent;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: 312px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 28px 16px 18px;
+        background: rgba(242, 242, 238, 0.92);
+        border-right: 1px solid rgba(220, 221, 214, 0.8);
+        backdrop-filter: blur(8px);
+      }
+
+      .brand-block {
+        padding: 8px 8px 0;
+      }
+
+      .brand-mark {
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -0.06em;
+      }
+
+      .brand-subtitle {
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .primary-action,
+      .ghost-action,
+      .dark-chip,
+      .send-button,
+      .pill,
+      .topbar-chip,
+      .template-chip {
+        border-radius: 999px;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .primary-action {
+        width: 100%;
+        padding: 16px 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        font-weight: 600;
+      }
+
+      .primary-action:hover,
+      .ghost-action:hover,
+      .dark-chip:hover,
+      .send-button:hover,
+      .pill:hover,
+      .topbar-chip:hover,
+      .template-chip:hover,
+      .nav-item:hover,
+      .task-card:hover {
+        transform: translateY(-1px);
+      }
+
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 14px;
+        border-radius: 18px;
+        color: var(--muted);
+        text-align: left;
+      }
+
+      .nav-item.active {
+        background: var(--accent);
+        color: var(--text);
+      }
+
+      .nav-icon {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(232, 230, 222, 0.9);
+        font-size: 12px;
+        color: var(--faint);
+      }
+
+      .sidebar-card {
+        padding: 18px;
+        border-radius: 22px;
+        border: 1px solid rgba(232, 230, 222, 0.85);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .promo-card {
+        background: linear-gradient(180deg, rgba(223, 241, 231, 0.9), rgba(255, 255, 255, 0.82));
+      }
+
+      .promo-card h2 {
+        margin: 8px 0;
+        font-size: 20px;
+        line-height: 1.45;
+      }
+
+      .promo-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .ghost-action {
+        margin-top: 16px;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(207, 230, 219, 0.9);
+        color: var(--accent-deep);
+        font-weight: 600;
+      }
+
+      .mini-progress {
+        margin-top: auto;
+      }
+
+      .progress-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        color: var(--muted);
+        border-bottom: 1px dashed rgba(220, 221, 214, 0.85);
+      }
+
+      .progress-row:last-child {
+        border-bottom: 0;
+      }
+
+      .progress-row strong {
+        color: var(--text);
+      }
+
+      .main-panel {
+        padding: 26px 28px 28px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .page-kicker,
+      .eyebrow {
+        margin: 0;
+        color: var(--accent-deep);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .topbar h1,
+      .hero-copy h2,
+      .section-header h3 {
+        margin: 6px 0 0;
+      }
+
+      .topbar h1 {
+        font-size: 34px;
+        letter-spacing: -0.03em;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .topbar-chip,
+      .pill,
+      .template-chip {
+        padding: 12px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      .dark-chip,
+      .send-button {
+        padding: 12px 18px;
+        background: #262522;
+        color: white;
+        box-shadow: 0 10px 20px rgba(38, 37, 34, 0.18);
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #fff6ef, #f2efe8);
+        border: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .view {
+        display: none;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      .hero-panel,
+      .section-card,
+      .flow-banner {
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(232, 230, 222, 0.95);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel {
+        padding: 30px;
+        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 22px;
+        align-items: end;
+      }
+
+      .home-hero {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        margin-bottom: 24px;
+        padding: 56px 24px 34px;
+      }
+
+      .home-logo-block {
+        text-align: center;
+      }
+
+      .home-logo {
+        font-size: clamp(68px, 9vw, 110px);
+        font-weight: 700;
+        letter-spacing: -0.08em;
+        line-height: 0.92;
+      }
+
+      .home-logo-subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        letter-spacing: 0.35em;
+        text-transform: lowercase;
+      }
+
+      .hero-copy h2 {
+        font-size: 40px;
+        line-height: 1.2;
+      }
+
+      .hero-copy p:last-child {
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 16px;
+      }
+
+      .composer-card {
+        padding: 22px;
+        border-radius: 30px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 250, 247, 0.94));
+        border: 1px solid var(--line);
+      }
+
+      .home-composer {
+        width: min(1120px, 100%);
+        padding: 28px 28px 20px;
+        border-radius: 34px;
+        box-shadow: 0 20px 42px rgba(42, 42, 39, 0.08);
+      }
+
+      .composer-label {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .composer-card textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 122px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font-size: 20px;
+        line-height: 1.7;
+        color: var(--text);
+      }
+
+      .home-composer textarea {
+        min-height: 132px;
+        font-size: 30px;
+        line-height: 1.55;
+      }
+
+      .home-composer textarea::placeholder {
+        color: #c5c3bb;
+      }
+
+      .composer-footer,
+      .section-header,
+      .toolbar-row,
+      .filter-row,
+      .tag-row,
+      .pill-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .composer-footer,
+      .section-header {
+        justify-content: space-between;
+      }
+
+      .home-composer-footer {
+        margin-top: 12px;
+      }
+
+      .composer-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .icon-button {
+        width: 46px;
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .active-pill {
+        background: var(--accent);
+        border-color: rgba(207, 230, 219, 0.95);
+        color: var(--accent-deep);
+      }
+
+      .grid-two,
+      .grid-assistant,
+      .grid-writing,
+      .grid-todo {
+        display: grid;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      .grid-two {
+        grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.9fr);
+      }
+
+      .grid-assistant {
+        grid-template-columns: minmax(0, 1.3fr) 360px;
+      }
+
+      .grid-writing {
+        grid-template-columns: minmax(0, 1fr) 320px;
+      }
+
+      .grid-todo {
+        grid-template-columns: 360px minmax(0, 1fr);
+      }
+
+      .section-card {
+        padding: 24px;
+      }
+
+      .muted-text,
+      .paper-head p,
+      .paper-summary,
+      .topic-intro,
+      .draft-note,
+      .asset-item span,
+      .suggestion-card p,
+      .next-step-card p,
+      .citation-item p {
+        color: var(--muted);
+      }
+
+      .task-grid,
+      .asset-grid,
+      .research-card-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .task-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .task-card,
+      .asset-item,
+      .metric-card,
+      .suggestion-card,
+      .paper-card,
+      .research-card,
+      .next-step-card,
+      .citation-item,
+      .planning-card,
+      .todo-progress-card,
+      .todo-focus-card {
+        padding: 18px;
+        border-radius: 22px;
+        background: var(--surface-soft);
+        border: 1px solid rgba(232, 230, 222, 0.95);
+      }
+
+      .task-card {
+        cursor: pointer;
+      }
+
+      .task-index,
+      .suggestion-tag,
+      .status-badge,
+      .mini-tag {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+
+      .task-index {
+        padding: 6px 10px;
+        background: var(--accent);
+        color: var(--accent-deep);
+        font-weight: 700;
+      }
+
+      .task-card h4,
+      .suggestion-card h4,
+      .paper-card h4,
+      .asset-item h4,
+      .research-card h4,
+      .next-step-card h4,
+      .citation-item h4 {
+        margin: 12px 0 8px;
+        font-size: 18px;
+      }
+
+      .task-card p,
+      .asset-item p,
+      .suggestion-card p,
+      .research-card p,
+      .next-step-card p,
+      .citation-item p {
+        margin: 0;
+        line-height: 1.7;
+      }
+
+      .suggestion-list,
+      .paper-list,
+      .next-step-list,
+      .citation-list,
+      .template-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .suggestion-tag,
+      .status-badge,
+      .mini-tag {
+        padding: 7px 10px;
+        background: rgba(223, 241, 231, 0.85);
+        color: var(--accent-deep);
+      }
+
+      .asset-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .asset-item p {
+        margin-bottom: 10px;
+        font-size: 17px;
+      }
+
+      .toolbar-row,
+      .filter-row {
+        flex-wrap: wrap;
+      }
+
+      .filter-row {
+        margin: 18px 0;
+      }
+
+      .filter-chip {
+        display: inline-flex;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      .paper-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .paper-head h4 {
+        margin-top: 0;
+      }
+
+      .paper-summary {
+        margin: 16px 0;
+        line-height: 1.7;
+      }
+
+      .muted-badge {
+        background: rgba(244, 243, 239, 0.95);
+        color: var(--muted);
+      }
+
+      .selected-paper {
+        background: linear-gradient(180deg, rgba(223, 241, 231, 0.45), rgba(255, 255, 255, 0.92));
+      }
+
+      .topic-overview {
+        align-items: stretch;
+      }
+
+      .topic-overview > .section-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .topic-overview .next-step-list {
+        flex: 1;
+        grid-auto-rows: 1fr;
+      }
+
+      .topic-overview .next-step-card {
+        height: 100%;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .metric-card {
+        background: white;
+        text-align: left;
+      }
+
+      .metric-card span {
+        display: block;
+        color: var(--muted);
+      }
+
+      .metric-card strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 34px;
+      }
+
+      .research-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .chat-thread {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .chat-bubble {
+        max-width: 88%;
+        padding: 16px 18px;
+        border-radius: 22px;
+        line-height: 1.75;
+      }
+
+      .user-bubble {
+        margin-left: auto;
+        background: #f1f5f1;
+        border: 1px solid var(--line);
+      }
+
+      .assistant-bubble {
+        background: white;
+        border: 1px solid rgba(207, 230, 219, 0.9);
+      }
+
+      .stack-column {
+        display: grid;
+        gap: 24px;
+      }
+
+      .source-list,
+      .outline-list {
+        margin: 18px 0 0;
+        padding: 0;
+      }
+
+      .source-list {
+        list-style: none;
+      }
+
+      .source-list li {
+        padding: 12px 0;
+        border-bottom: 1px dashed var(--line-strong);
+        color: var(--muted);
+      }
+
+      .template-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .outline-list {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .outline-list li {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: var(--surface-soft);
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+
+      .active-outline {
+        background: var(--accent);
+        color: var(--text);
+      }
+
+      .draft-body {
+        margin-top: 18px;
+        padding: 22px;
+        min-height: 420px;
+        border-radius: 22px;
+        background: #fffdf9;
+        border: 1px solid rgba(232, 230, 222, 0.95);
+      }
+
+      .draft-body p {
+        margin: 0 0 18px;
+        font-size: 16px;
+        line-height: 1.95;
+      }
+
+      .draft-note {
+        padding-top: 16px;
+        border-top: 1px dashed var(--line-strong);
+      }
+
+      .word-editor-shell {
+        display: grid;
+        gap: 18px;
+      }
+
+      .word-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(232, 230, 222, 0.95);
+        box-shadow: var(--shadow);
+      }
+
+      .toolbar-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-button,
+      .toolbar-select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .toolbar-button strong {
+        color: var(--text);
+      }
+
+      .word-stage {
+        padding: 28px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(244, 242, 236, 0.82), rgba(247, 246, 241, 0.94));
+        border: 1px solid rgba(232, 230, 222, 0.92);
+      }
+
+      .word-page {
+        width: min(820px, 100%);
+        min-height: 1120px;
+        margin: 0 auto;
+        padding: 82px 88px 96px;
+        background: #ffffff;
+        border: 1px solid rgba(228, 226, 219, 0.95);
+        box-shadow:
+          0 28px 52px rgba(39, 38, 34, 0.08),
+          0 2px 8px rgba(39, 38, 34, 0.04);
+      }
+
+      .word-page-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+        color: var(--faint);
+        font-size: 13px;
+      }
+
+      .word-page-title {
+        margin: 0 0 10px;
+        font-size: 34px;
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+      }
+
+      .word-page-subtitle {
+        margin: 0 0 34px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .word-section-title {
+        margin: 0 0 18px;
+        font-size: 22px;
+        line-height: 1.45;
+      }
+
+      .word-paragraph {
+        margin: 0 0 22px;
+        font-size: 16px;
+        line-height: 2;
+        text-align: justify;
+        text-indent: 2em;
+        color: #2c2b27;
+      }
+
+      .word-comment {
+        margin-top: 32px;
+        padding: 18px 20px;
+        border-radius: 18px;
+        background: #f7faf7;
+        border: 1px dashed rgba(99, 181, 122, 0.42);
+      }
+
+      .word-comment p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .word-statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(232, 230, 222, 0.9);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .flow-banner {
+        padding: 22px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .flow-banner h3 {
+        margin: 8px 0 0;
+      }
+
+      .todo-stack,
+      .planning-list {
+        display: grid;
+        gap: 18px;
+      }
+
+      .todo-focus-card {
+        padding: 22px 20px 22px;
+        background: linear-gradient(180deg, rgba(223, 241, 231, 0.66), rgba(255, 255, 255, 0.96));
+      }
+
+      .todo-focus-card h3,
+      .todo-progress-card h3,
+      .planning-section h3 {
+        margin: 10px 0 0;
+        font-size: 28px;
+        line-height: 1.35;
+      }
+
+      .todo-focus-card p,
+      .planning-card p {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .todo-outline-button {
+        margin-top: 18px;
+        padding: 16px 28px;
+        border-radius: 999px;
+        border: 2px solid rgba(199, 232, 216, 0.95);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--accent-deep);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .todo-progress-card {
+        padding: 22px 20px;
+        background: white;
+      }
+
+      .todo-progress-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px dashed rgba(220, 221, 214, 0.95);
+      }
+
+      .todo-progress-row:last-child {
+        border-bottom: 0;
+      }
+
+      .todo-progress-row span {
+        font-size: 22px;
+        color: #6d6c66;
+      }
+
+      .todo-progress-row strong {
+        font-size: 22px;
+      }
+
+      .planning-section {
+        min-height: 100%;
+      }
+
+      .planning-summary {
+        margin: 10px 0 20px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .planning-list {
+        margin-top: 20px;
+      }
+
+      .planning-card {
+        padding: 22px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .planning-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .planning-card-head h4 {
+        margin: 8px 0 0;
+        font-size: 22px;
+      }
+
+      .planning-meta {
+        display: inline-flex;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(223, 241, 231, 0.85);
+        color: var(--accent-deep);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .planning-checklist {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+
+      .planning-checklist li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+      }
+
+      .planning-checklist li::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid rgba(207, 230, 219, 0.96);
+        background: white;
+        flex: 0 0 auto;
+      }
+
+      .planning-checklist li.done {
+        color: var(--text);
+      }
+
+      .planning-checklist li.done::before {
+        background: var(--accent);
+        box-shadow: inset 0 0 0 4px white;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(31, 31, 28, 0.26);
+        backdrop-filter: blur(10px);
+        z-index: 50;
+      }
+
+      .modal-visible {
+        display: flex;
+      }
+
+      .task-modal {
+        width: min(1080px, 100%);
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(232, 230, 222, 0.96);
+        box-shadow: 0 24px 80px rgba(30, 30, 27, 0.14);
+        padding: 28px;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .modal-head h3 {
+        margin: 8px 0 0;
+        font-size: 30px;
+      }
+
+      .modal-close {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      .modal-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 20px;
+      }
+
+      .modal-panel {
+        padding: 22px;
+        border-radius: 26px;
+        background: var(--surface-soft);
+        border: 1px solid rgba(232, 230, 222, 0.95);
+      }
+
+      .modal-label {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .launcher-options,
+      .launcher-fields {
+        display: grid;
+        gap: 12px;
+      }
+
+      .launcher-option {
+        display: block;
+        width: 100%;
+        padding: 18px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.88);
+        text-align: left;
+      }
+
+      .launcher-option strong,
+      .launcher-option span {
+        display: block;
+      }
+
+      .launcher-option strong {
+        font-size: 18px;
+      }
+
+      .launcher-option span {
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .active-launcher {
+        background: linear-gradient(180deg, rgba(223, 241, 231, 0.72), rgba(255, 255, 255, 0.96));
+        border-color: rgba(207, 230, 219, 0.96);
+      }
+
+      .launcher-fields {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .launcher-field span {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .launcher-field select {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--text);
+      }
+
+      .launcher-preview {
+        margin-top: 18px;
+      }
+
+      .preview-card {
+        min-height: 152px;
+        padding: 18px;
+        border-radius: 22px;
+        background: white;
+        border: 1px solid rgba(207, 230, 219, 0.9);
+        color: var(--text);
+        line-height: 1.8;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      @media (max-width: 1260px) {
+        .hero-panel,
+        .grid-two,
+        .grid-assistant,
+        .grid-writing,
+        .grid-todo,
+        .asset-grid,
+        .metric-grid,
+        .research-card-grid,
+        .template-list,
+        .task-grid,
+        .modal-grid,
+        .launcher-fields {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar,
+        .composer-footer,
+        .composer-actions,
+        .section-header,
+        .flow-banner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .home-hero {
+          min-height: auto;
+          padding-top: 18px;
+        }
+
+        .home-composer textarea {
+          font-size: 22px;
+        }
+
+        .word-toolbar,
+        .word-statusbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 960px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          border-right: 0;
+          border-bottom: 1px solid rgba(220, 221, 214, 0.8);
+        }
+
+        .main-panel {
+          padding: 18px;
+        }
+
+        .hero-copy h2 {
+          font-size: 32px;
+        }
+
+        .topbar h1 {
+          font-size: 28px;
+        }
+
+        .home-logo {
+          font-size: 62px;
+        }
+
+        .home-logo-subtitle {
+          letter-spacing: 0.2em;
+          font-size: 13px;
+        }
+
+        .home-composer {
+          padding: 20px 18px 18px;
+        }
+
+        .home-composer textarea {
+          min-height: 110px;
+          font-size: 18px;
+        }
+
+        .word-stage {
+          padding: 14px;
+        }
+
+        .word-page {
+          min-height: auto;
+          padding: 38px 24px 48px;
+        }
+
+        .word-page-title {
+          font-size: 26px;
+        }
+
+        .word-section-title {
+          font-size: 20px;
+        }
+
+        .home-composer-footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .composer-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">ima</div>
+          <p class="brand-subtitle">面向科研任务的 AI 研究入口</p>
+        </div>
+
+        <button id="open-task-launcher" class="primary-action">+ 发起研究任务</button>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">01</span><span>首页</span></button>
+          <button class="nav-item" data-view="todo"><span class="nav-icon">02</span><span>待办</span></button>
+          <button class="nav-item" data-view="library"><span class="nav-icon">03</span><span>文献库</span></button>
+          <button class="nav-item" data-view="topics"><span class="nav-icon">04</span><span>研究主题库</span></button>
+          <button class="nav-item" data-view="writing"><span class="nav-icon">05</span><span>写作台</span></button>
+        </nav>
+
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="page-kicker">ima demo</p>
+            <h1 id="page-title">首页</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-chip">当前主题：具身智能灵巧操作</button>
+            <button class="dark-chip">打开桌面版</button>
+            <div class="avatar">DL</div>
+          </div>
+        </header>
+
+        <section class="view active" data-view-panel="home">
+          <section class="home-hero">
+            <div class="home-logo-block">
+              <div class="home-logo">ima</div>
+              <p class="home-logo-subtitle">copilot for research</p>
+            </div>
+
+            <div class="composer-card home-composer">
+              <label class="composer-label" for="task-input">有问题尽管问</label>
+              <textarea id="task-input" rows="4" placeholder="帮我总结这篇论文的研究问题、方法和结论，或分析这篇公众号文章里最值得精读的论文，再基于我的文献库生成一版综述提纲。"></textarea>
+              <div class="composer-footer home-composer-footer">
+                <div class="pill-row">
+                  <button class="pill active-pill">对话模式</button>
+                  <button class="pill">基于主题库</button>
+                  <button class="pill">DS 快速</button>
+                </div>
+                <div class="composer-actions">
+                  <button class="icon-button" aria-label="上传附件">📎</button>
+                  <button class="send-button">发送</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid-two">
+            <div class="section-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">快捷入口</p>
+                  <h3>精选科研任务</h3>
+                </div>
+                <span class="muted-text">从对话直接进入具体链路</span>
+              </div>
+              <div class="task-grid">
+                <article class="task-card" data-target-view="library"><span class="task-index">01</span><h4>读一篇论文</h4><p>上传 PDF、导入公众号文章或选择已有论文，AI 自动提炼研究问题、方法与结论。</p></article>
+                <article class="task-card" data-target-view="assistant"><span class="task-index">02</span><h4>比较多篇论文</h4><p>从主题库中选择 5 篇文献，得到方法、结论与局限性的对比表。</p></article>
+                <article class="task-card" data-target-view="writing"><span class="task-index">03</span><h4>生成综述提纲</h4><p>基于现有卡片和历史对话，直接拉起综述提纲草稿。</p></article>
+                <article class="task-card" data-target-view="library"><span class="task-index">04</span><h4>分析公众号论文文章</h4><p>粘贴微信公众号文章链接，抽取重点论文、作者观点、参考线索，并生成建议精读清单。</p></article>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">继续推进</p>
+                  <h3>最近最值得继续的研究动作</h3>
+                </div>
+              </div>
+              <div class="suggestion-list">
+                <article class="suggestion-card"><p class="suggestion-tag">推荐综述</p><h4>你最近导入的 6 篇灵巧抓取论文，适合整理为方法谱系。</h4><p>系统已识别共同关键词：grasp planning、tactile feedback、sim-to-real。</p></article>
+                <article class="suggestion-card"><p class="suggestion-tag">推荐比较阅读</p><h4>三篇扩散策略论文的方法相近，适合直接做对比阅读。</h4><p>建议聚焦训练数据规模、控制精度和真实机器人泛化能力。</p></article>
+                <article class="suggestion-card"><p class="suggestion-tag">推荐文章分析</p><h4>你昨日导入的公众号文章里有 3 篇高相关论文，值得优先加入主题库。</h4><p>系统已按“方法相关性”“引用频次”“与你当前主题匹配度”完成初步排序。</p></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">我的研究资产</p>
+                <h3>最近沉淀</h3>
+              </div>
+              <span class="muted-text">每一步都会回流为长期可复用资产</span>
+            </div>
+            <div class="asset-grid">
+              <article class="asset-item"><h4>最近文献</h4><p>Diffusion Policy for Bimanual Manipulation</p><span>已生成摘要卡片 · 2 小时前</span></article>
+              <article class="asset-item"><h4>最近笔记</h4><p>触觉反馈在精细抓取中的关键变量</p><span>新增研究卡片 4 条</span></article>
+              <article class="asset-item"><h4>最近导入</h4><p>公众号文章：灵巧手操作论文综述 2026</p><span>已抽取 8 条候选论文线索，推荐精读 3 篇</span></article>
+              <article class="asset-item"><h4>最近写作</h4><p>开题报告 · 国内外研究现状</p><span>草稿 1,250 字</span></article>
+            </div>
+          </section>
+
+          <section class="flow-banner">
+            <div>
+              <p class="eyebrow">Demo 讲解链路</p>
+              <h3>上传论文 → 生成研究卡片 → 汇总多篇 → 进入写作</h3>
+            </div>
+            <button id="play-flow" class="dark-chip">自动演示</button>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="library">
+          <section class="section-card">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">文献库</p>
+                <h3>导入、筛选、批量理解你的论文与公众号优质文章资产</h3>
+              </div>
+              <div class="toolbar-row">
+                <button class="pill">上传 PDF</button>
+                <button class="pill">连接 Zotero</button>
+                <button class="pill">分析公众号论文文章</button>
+                <button class="pill">批量总结</button>
+              </div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-chip active-pill">全部</span>
+              <span class="filter-chip">已读</span>
+              <span class="filter-chip">未沉淀</span>
+              <span class="filter-chip">公众号文章</span>
+              <span class="filter-chip">2024-2026</span>
+              <span class="filter-chip">具身智能</span>
+            </div>
+            <div class="paper-list">
+              <article class="paper-card selected-paper">
+                <div class="paper-head">
+                  <div>
+                    <h4>Diffusion Policy for Bimanual Manipulation</h4>
+                    <p>RSS 2025 · Lee, Martin, Zhao</p>
+                  </div>
+                  <span class="status-badge">已生成研究卡片</span>
+                </div>
+                <p class="paper-summary">聚焦双臂操作中的扩散策略学习，通过视觉与触觉联合建模提升复杂操作的稳定性。</p>
+                <div class="tag-row">
+                  <span class="mini-tag">方法：Diffusion Policy</span>
+                  <span class="mini-tag">结论：提高泛化</span>
+                  <span class="mini-tag">创新：双模态反馈</span>
+                </div>
+              </article>
+              <article class="paper-card">
+                <div class="paper-head">
+                  <div>
+                    <h4>公众号文章：2026 年灵巧操作方向论文速递</h4>
+                    <p>机器人前沿观察 · 微信公众号 · 昨日导入</p>
+                  </div>
+                  <span class="status-badge">已完成文章分析</span>
+                </div>
+                <p class="paper-summary">文章汇总了近期灵巧手操作、触觉增强抓取和扩散策略等方向的代表论文，并附有简短点评与应用前景分析。系统已区分原论文结论与公众号作者解读。</p>
+                <div class="tag-row">
+                  <span class="mini-tag">来源：公众号文章</span>
+                  <span class="mini-tag">抽取：8 篇候选论文</span>
+                  <span class="mini-tag">推荐精读：3 篇</span>
+                  <span class="mini-tag">沉淀：3 条研究卡片</span>
+                </div>
+              </article>
+              <article class="paper-card">
+                <div class="paper-head">
+                  <div>
+                    <h4>Tactile Representation for Dexterous Grasping</h4>
+                    <p>ICRA 2024 · Wang, Chen, Ito</p>
+                  </div>
+                  <span class="status-badge muted-badge">待沉淀</span>
+                </div>
+                <p class="paper-summary">通过触觉表征学习提升小物体抓取稳定性，并讨论 sim-to-real 的迁移边界。</p>
+                <div class="tag-row">
+                  <span class="mini-tag">方法：Tactile Learning</span>
+                  <span class="mini-tag">结论：稳定性增强</span>
+                  <span class="mini-tag">局限：数据成本高</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="todo">
+          <section class="grid-todo">
+            <div class="todo-stack">
+              <article class="todo-focus-card">
+                <p class="eyebrow">本周建议</p>
+                <h3>你的 6 篇收藏论文已具备综述雏形</h3>
+                <p>将“具身智能灵巧操作”主题整理成一份研究现状摘要，并作为开题综述的中间稿继续完善。</p>
+                <button class="todo-outline-button">一键生成综述提纲</button>
+              </article>
+
+              <article class="todo-progress-card">
+                <p class="eyebrow">研究闭环进度</p>
+                <div class="todo-progress-row">
+                  <span>检索</span>
+                  <strong>12 篇</strong>
+                </div>
+                <div class="todo-progress-row">
+                  <span>卡片沉淀</span>
+                  <strong>29 条</strong>
+                </div>
+                <div class="todo-progress-row">
+                  <span>写作输出</span>
+                  <strong>3 份</strong>
+                </div>
+              </article>
+            </div>
+
+            <section class="section-card planning-section">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">我的研究规划</p>
+                  <h3>把系统建议和自己的推进节奏放在一起</h3>
+                </div>
+                <button class="pill">新建规划</button>
+              </div>
+              <p class="planning-summary">
+                这里既可以承接系统自动生成的待办，也可以记录用户自己定义的研究计划、阶段目标和本周拆解。
+              </p>
+
+              <div class="planning-list">
+                <article class="planning-card">
+                  <div class="planning-card-head">
+                    <div>
+                      <p class="eyebrow">本周主线</p>
+                      <h4>完成“触觉增强灵巧抓取”综述提纲初稿</h4>
+                    </div>
+                    <span class="planning-meta">优先级高</span>
+                  </div>
+                  <p>围绕主题库中最核心的 6 篇论文，完成方法分组、关键结论抽取和研究空白整理。</p>
+                  <ul class="planning-checklist">
+                    <li class="done">选出 6 篇核心论文并完成分组</li>
+                    <li class="done">沉淀每篇论文的研究问题与方法卡片</li>
+                    <li>生成一版综述提纲并补充可引用证据</li>
+                    <li>在写作台完成“研究空白”小节首稿</li>
+                  </ul>
+                </article>
+
+                <article class="planning-card">
+                  <div class="planning-card-head">
+                    <div>
+                      <p class="eyebrow">用户自定义</p>
+                      <h4>准备下周组会汇报</h4>
+                    </div>
+                    <span class="planning-meta">截止周五</span>
+                  </div>
+                  <p>把最近三篇扩散策略论文整理成 5 页以内的汇报结构，强调方法差异与部署可行性。</p>
+                  <ul class="planning-checklist">
+                    <li class="done">确认汇报范围：扩散策略 vs imitation learning</li>
+                    <li>补齐实验设定和硬件差异对比</li>
+                    <li>生成组会提纲并挑选 2 张关键图</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="topics">
+          <section class="grid-two topic-overview">
+            <div class="section-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">研究主题库</p>
+                  <h3>具身智能灵巧操作</h3>
+                </div>
+                <span class="status-badge">进行中</span>
+              </div>
+              <p class="topic-intro">聚焦视觉、触觉与策略学习在高自由度操作中的结合，重点关注多模态感知、泛化能力和真实机器人部署。</p>
+              <div class="metric-grid">
+                <article class="metric-card"><span>文献积累</span><strong>26</strong></article>
+                <article class="metric-card"><span>研究卡片</span><strong>48</strong></article>
+                <article class="metric-card"><span>历史提问</span><strong>17</strong></article>
+                <article class="metric-card"><span>阶段输出</span><strong>4</strong></article>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">推荐下一步</p>
+                  <h3>从资产出发继续推进</h3>
+                </div>
+              </div>
+              <div class="next-step-list">
+                <article class="next-step-card"><h4>综述提纲已具备基础素材</h4><p>系统识别到 5 篇方法论文和 8 条局限性卡片，可直接进入写作台。</p></article>
+                <article class="next-step-card"><h4>研究空白可进一步聚焦</h4><p>建议从“低成本触觉数据”和“真实部署鲁棒性”两个维度展开。</p></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">主题下研究卡片</p>
+                <h3>结构化沉淀</h3>
+              </div>
+            </div>
+            <div class="research-card-grid">
+              <article class="research-card"><h4>研究问题</h4><p>如何在数据有限的条件下提升灵巧抓取策略的泛化能力？</p></article>
+              <article class="research-card"><h4>主要方法</h4><p>多模态扩散策略 + 触觉表征蒸馏 + 分阶段训练。</p></article>
+              <article class="research-card"><h4>局限性</h4><p>真实机器人采集成本高，触觉传感器异构性导致复现门槛高。</p></article>
+              <article class="research-card"><h4>可引用句</h4><p>“触觉反馈不只是补充感知，而是精细操作中决定稳定性的关键通道。”</p></article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="assistant">
+          <section class="grid-assistant">
+            <div class="section-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">研究助理</p>
+                  <h3>基于主题上下文的可信回答</h3>
+                </div>
+                <button class="pill">切换任务模板</button>
+              </div>
+              <div class="chat-thread">
+                <div class="chat-bubble user-bubble">基于我主题库中的文献，总结当前“触觉增强灵巧抓取”的研究现状，并指出方法分歧。</div>
+                <div class="chat-bubble assistant-bubble">当前研究大致分为三类：触觉作为辅助监督、触觉作为联合表征核心输入、触觉用于策略执行阶段纠偏。分歧主要集中在数据获取成本、泛化能力和部署复杂度。</div>
+                <div class="chat-bubble assistant-bubble">我已经按方法差异整理出 5 篇关键论文，并提炼了两个高频研究空白，可直接加入综述提纲。</div>
+              </div>
+            </div>
+
+            <div class="stack-column">
+              <section class="section-card">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">上下文来源</p>
+                    <h3>回答依据</h3>
+                  </div>
+                </div>
+                <ul class="source-list">
+                  <li>主题库 · 具身智能灵巧操作</li>
+                  <li>已读文献 · 5 篇</li>
+                  <li>研究卡片 · 12 条</li>
+                  <li>历史对话 · 3 段</li>
+                </ul>
+              </section>
+
+              <section class="section-card">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">快捷任务模板</p>
+                    <h3>一键发起</h3>
+                  </div>
+                </div>
+                <div class="template-list">
+                  <button class="template-chip">总结研究现状</button>
+                  <button class="template-chip">比较 5 篇论文</button>
+                  <button class="template-chip">提炼研究空白</button>
+                  <button class="template-chip">分析公众号论文文章</button>
+                  <button class="template-chip">转为综述提纲</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="writing">
+          <section class="grid-writing">
+            <div class="word-editor-shell">
+              <div class="word-toolbar">
+                <div class="toolbar-group">
+                  <span class="toolbar-select">正文</span>
+                  <span class="toolbar-select">思源宋体</span>
+                  <span class="toolbar-select">16</span>
+                  <button class="toolbar-button"><strong>B</strong></button>
+                  <button class="toolbar-button"><em>I</em></button>
+                  <button class="toolbar-button">引用</button>
+                  <button class="toolbar-button">批注</button>
+                </div>
+                <div class="toolbar-group">
+                  <button class="pill">生成段落草稿</button>
+                  <button class="toolbar-button">插入参考文献</button>
+                </div>
+              </div>
+
+              <div class="word-stage">
+                <article class="word-page">
+                  <div class="word-page-meta">
+                    <span>文献综述初稿</span>
+                    <span>第 4 页</span>
+                  </div>
+
+                  <h2 class="word-page-title">触觉增强灵巧抓取中的现有局限与研究空白</h2>
+                  <p class="word-page-subtitle">
+                    主题：具身智能灵巧操作 · 自动关联 5 篇核心论文与 12 条研究卡片 · 引用来源已开启
+                  </p>
+
+                  <h3 class="word-section-title">4. 现有工作的局限与研究空白</h3>
+                  <p class="word-paragraph">
+                    尽管当前关于触觉增强灵巧抓取的研究已经在表征学习和策略优化方面取得显著进展，但现有工作仍存在三类较为突出的结构性限制。首先，不少方法依赖高成本触觉数据采集与精细标注流程，这使得训练集规模受限，也进一步抬高了实验复现与跨实验室迁移的门槛。在样本分布不充分的情况下，模型往往只能在有限任务设定下表现稳定，难以支撑复杂真实场景中的泛化需求。
+                  </p>
+                  <p class="word-paragraph">
+                    其次，当前研究对于触觉硬件异构性的处理仍不充分。不同传感器在分辨率、噪声特征、接触建模方式和安装位置上存在明显差异，这使得同一套表征或控制方法难以直接跨平台复用。已有工作虽然尝试通过统一嵌入空间或蒸馏学习提升兼容性，但在跨设备迁移稳定性、实时性与部署成本之间仍存在明显权衡。
+                  </p>
+                  <p class="word-paragraph">
+                    最后，多数方法仍主要在仿真环境或受控实验台上完成验证，对于真实部署中的扰动鲁棒性、长时序任务稳定性以及低成本采集条件下的性能边界讨论不足。尤其是在动态接触、物体材质变化和多步骤操作任务中，现有研究尚未形成统一且可广泛复用的评测标准，这也意味着后续研究可以围绕低成本数据构建、跨硬件统一表征与真实场景基准设计继续推进。
+                  </p>
+
+                  <div class="word-comment">
+                    <p>AI 建议：下一段可承接“研究空白”展开，优先补充低成本触觉数据构建方案与真实机器人部署评测标准。</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="word-statusbar">
+                <span>共 1,250 字 · 最近自动保存于 21:48</span>
+                <span>引用依据 2 篇 · 可插入卡片 3 条</span>
+              </div>
+            </div>
+
+            <div class="stack-column">
+              <section class="section-card">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">提纲导航</p>
+                    <h3>文献综述初稿</h3>
+                  </div>
+                </div>
+                <ol class="outline-list">
+                  <li class="active-outline">1. 研究背景与问题定义</li>
+                  <li>2. 视觉与触觉融合的方法演进</li>
+                  <li>3. 扩散策略在操作任务中的应用</li>
+                  <li>4. 现有工作的局限与研究空白</li>
+                  <li>5. 后续研究方向</li>
+                </ol>
+              </section>
+
+              <section class="section-card">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">可引用证据</p>
+                    <h3>来源可追溯</h3>
+                  </div>
+                </div>
+                <div class="citation-list">
+                  <article class="citation-item"><h4>Diffusion Policy for Bimanual Manipulation</h4><p>支持“多模态策略提升稳定性，但训练成本高”的论点。</p></article>
+                  <article class="citation-item"><h4>Tactile Representation for Dexterous Grasping</h4><p>支持“触觉数据采集成本与硬件差异”问题。</p></article>
+                </div>
+              </section>
+
+              <section class="section-card">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">可插入卡片</p>
+                    <h3>研究卡片素材</h3>
+                  </div>
+                </div>
+                <div class="template-list">
+                  <button class="template-chip">局限性 · 数据成本</button>
+                  <button class="template-chip">创新点 · 触觉蒸馏</button>
+                  <button class="template-chip">研究空白 · 真实部署</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+
+    <div id="task-launcher-modal" class="modal-overlay" aria-hidden="true">
+      <div class="task-modal">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">发起研究任务</p>
+            <h3>先确定这次要推进的科研动作</h3>
+          </div>
+          <button id="close-task-launcher" class="modal-close" aria-label="关闭">×</button>
+        </div>
+
+        <div class="modal-grid">
+          <section class="modal-panel">
+            <p class="modal-label">1. 选择任务类型</p>
+            <div class="launcher-options">
+              <button class="launcher-option active-launcher" data-task="read-paper">
+                <strong>读一篇论文</strong>
+                <span>上传新论文后，自动进入阅读与结构化提炼。</span>
+              </button>
+              <button class="launcher-option" data-task="compare-papers">
+                <strong>比较多篇论文</strong>
+                <span>从当前主题中选 5 篇文献，得到方法差异与结论对比。</span>
+              </button>
+              <button class="launcher-option" data-task="research-gap">
+                <strong>提炼研究空白</strong>
+                <span>基于既有文献和卡片，快速找出值得继续推进的问题。</span>
+              </button>
+              <button class="launcher-option" data-task="writing-draft">
+                <strong>生成写作草稿</strong>
+                <span>带着主题上下文和卡片素材，进入写作台直接起稿。</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="modal-panel">
+            <p class="modal-label">2. 补充当前上下文</p>
+            <div class="launcher-fields">
+              <label class="launcher-field">
+                <span>研究主题</span>
+                <select id="launcher-topic">
+                  <option>具身智能灵巧操作</option>
+                  <option>触觉增强抓取</option>
+                  <option>机器人操作中的扩散策略</option>
+                </select>
+              </label>
+              <label class="launcher-field">
+                <span>资料来源</span>
+                <select id="launcher-source">
+                  <option>当前主题库</option>
+                  <option>最近导入文献</option>
+                  <option>从本地上传 PDF</option>
+                  <option>微信公众号文章链接</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="launcher-preview">
+              <p class="modal-label">3. 即将发起的任务</p>
+              <div id="launcher-preview-text" class="preview-card"></div>
+            </div>
+
+            <div class="modal-actions">
+              <button id="cancel-task-launcher" class="pill">取消</button>
+              <button id="confirm-task-launcher" class="dark-chip">继续到下一步</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const taskLauncherButton = document.getElementById("open-task-launcher");
+      const taskLauncherModal = document.getElementById("task-launcher-modal");
+      const closeTaskLauncherButton = document.getElementById("close-task-launcher");
+      const cancelTaskLauncherButton = document.getElementById("cancel-task-launcher");
+      const confirmTaskLauncherButton = document.getElementById("confirm-task-launcher");
+      const launcherPreviewText = document.getElementById("launcher-preview-text");
+      const launcherTopic = document.getElementById("launcher-topic");
+      const launcherSource = document.getElementById("launcher-source");
+      const launcherOptions = document.querySelectorAll(".launcher-option");
+      const navItems = document.querySelectorAll(".nav-item");
+      const viewPanels = document.querySelectorAll("[data-view-panel]");
+      const pageTitle = document.getElementById("page-title");
+      const taskCards = document.querySelectorAll("[data-target-view]");
+      const playFlowButton = document.getElementById("play-flow");
+      const taskInput = document.getElementById("task-input");
+
+      const pageTitles = {
+        home: "首页",
+        todo: "待办",
+        library: "文献库",
+        topics: "研究主题库",
+        assistant: "研究助理",
+        writing: "写作台",
+      };
+
+      const launcherTaskConfigs = {
+        "read-paper": {
+          targetView: "library",
+          actionLabel: "继续到文献库",
+          buildPrompt: (topic, source) =>
+            source === "微信公众号文章链接"
+              ? `请导入一篇与“${topic}”相关的微信公众号文章，抽取其中提到的论文、核心观点和可沉淀研究卡片。`
+              : `请从${source}中选择一篇与“${topic}”相关的论文，提炼研究问题、方法、结论和局限性，并生成研究卡片。`,
+        },
+        "compare-papers": {
+          targetView: "assistant",
+          actionLabel: "继续到研究助理",
+          buildPrompt: (topic, source) =>
+            `基于${source}里“${topic}”主题的 5 篇核心论文，比较它们的方法路线、实验设置和主要结论。`,
+        },
+        "research-gap": {
+          targetView: "assistant",
+          actionLabel: "继续提炼空白",
+          buildPrompt: (topic, source) =>
+            `基于${source}中“${topic}”相关文献和研究卡片，提炼当前值得继续推进的研究空白，并给出 2 个切入方向。`,
+        },
+        "writing-draft": {
+          targetView: "writing",
+          actionLabel: "继续到写作台",
+          buildPrompt: (topic, source) =>
+            `调用${source}中“${topic}”主题的文献、卡片和历史问题，生成一版带引用依据的综述提纲和段落草稿。`,
+        },
+      };
+
+      let activeLauncherTask = "read-paper";
+
+      function activateView(viewName) {
+        navItems.forEach((item) => {
+          item.classList.toggle("active", item.dataset.view === viewName);
+        });
+
+        viewPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.viewPanel === viewName);
+        });
+
+        pageTitle.textContent = pageTitles[viewName] || "ima 科研首页";
+      }
+
+      function openTaskLauncher() {
+        taskLauncherModal.classList.add("modal-visible");
+        taskLauncherModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        updateLauncherPreview();
+      }
+
+      function closeTaskLauncher() {
+        taskLauncherModal.classList.remove("modal-visible");
+        taskLauncherModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function updateLauncherPreview() {
+        const config = launcherTaskConfigs[activeLauncherTask];
+        const topic = launcherTopic.value;
+        const source = launcherSource.value;
+
+        launcherPreviewText.textContent = config.buildPrompt(topic, source);
+        confirmTaskLauncherButton.textContent = config.actionLabel;
+      }
+
+      function confirmTaskLaunch() {
+        const config = launcherTaskConfigs[activeLauncherTask];
+        const prompt = config.buildPrompt(launcherTopic.value, launcherSource.value);
+
+        taskInput.value = prompt;
+        activateView(config.targetView);
+        closeTaskLauncher();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => activateView(item.dataset.view));
+      });
+
+      taskCards.forEach((card) => {
+        card.addEventListener("click", () => activateView(card.dataset.targetView));
+      });
+
+      launcherOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          activeLauncherTask = option.dataset.task;
+          launcherOptions.forEach((item) => {
+            item.classList.toggle("active-launcher", item === option);
+          });
+          updateLauncherPreview();
+        });
+      });
+
+      taskLauncherButton.addEventListener("click", openTaskLauncher);
+      closeTaskLauncherButton.addEventListener("click", closeTaskLauncher);
+      cancelTaskLauncherButton.addEventListener("click", closeTaskLauncher);
+      confirmTaskLauncherButton.addEventListener("click", confirmTaskLaunch);
+      launcherTopic.addEventListener("change", updateLauncherPreview);
+      launcherSource.addEventListener("change", updateLauncherPreview);
+
+      taskLauncherModal.addEventListener("click", (event) => {
+        if (event.target === taskLauncherModal) {
+          closeTaskLauncher();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && taskLauncherModal.classList.contains("modal-visible")) {
+          closeTaskLauncher();
+        }
+      });
+
+      playFlowButton.addEventListener("click", async () => {
+        const sequence = ["library", "topics", "assistant", "writing"];
+        for (const viewName of sequence) {
+          activateView(viewName);
+          await new Promise((resolve) => window.setTimeout(resolve, 900));
+        }
+      });
+    </script>
+  </body>
+</html>
